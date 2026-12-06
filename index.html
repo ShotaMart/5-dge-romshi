@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07-12-2026 - პრაქტიკა 5 - 5 დღე რომში</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&family=Noto+Serif+Georgian:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly travel desk, clear steps for beginners
+   IDEA: a travel ticket folder — five day-tabs Sat–Wed
+   PICTURE: the five day tabs as boarding-pass stubs in the hero
+   COLOUR and TYPE: umbrella-pine green field, Roman ochre accent, brick for actions; Noto Serif/Sans Georgian
+   LAYOUT: hero band, materials, steps, upload grid, download bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10171a);--ink:light-dark(#1d2326,#eef1ef);--mut:light-dark(#5b6669,#a9b4b1);--line:light-dark(#e2e6e4,#2a3538);--card:light-dark(#f6f8f7,#172124);--pine:#24493f;--pine2:#2f5d50;--ochre:#e3a53b;--brick:light-dark(#b8402a,#e0674f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif Georgian",serif;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+.lead{color:var(--mut);margin:6px 0 22px;max-width:70ch}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:12px;min-height:44px;padding:10px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+button:focus-visible,.btn:focus-visible,.slot:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--pine);color:#f3f6f2}
+.hero .kick{color:var(--ochre);font-weight:800;font-size:14px;margin-bottom:10px}
+.hero h1{font-size:clamp(36px,6vw,52px)}
+.hero p{max-width:62ch;color:#d5e1db;margin:14px 0 0;font-size:17px}
+.stubs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:30px}
+.stub{background:var(--pine2);border-radius:14px;padding:14px 12px 12px;position:relative;border-top:3px dashed rgba(255,255,255,.25)}
+.stub b{display:block;font-size:13px;color:var(--ochre)}
+.stub span{display:block;font-weight:800;font-size:18px;margin-top:2px}
+.stub i{display:block;font-style:normal;font-size:13px;color:#c7d6cf;margin-top:6px;line-height:1.35}
+@media(max-width:700px){.stubs{grid-template-columns:repeat(2,minmax(0,1fr))}.stub:last-child{grid-column:span 2}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div class="kick">პრაქტიკული დავალება 5 · Claude</div>
+  <h1>5 დღე რომში</h1>
+  <p>12–16 დეკემბერს, შაბათიდან ოთხშაბათამდე, რომში მიემგზავრები. ტურისტულმა სააგენტომ გამოგიგზავნა ბროშურა, ხარჯების ცხრილი და რესტორნის მენიუს ფოტო. Claude-ის დახმარებით ააწყე ინტერაქტიული 5-დღიანი გეგმა.</p>
+  <div class="stubs" aria-hidden="true">
+    <div class="stub"><b>დღე 1</b><span>შაბათი</span><i>12 დეკემბერი<br>ჩაფრენა და დაბინავება</i></div>
+    <div class="stub"><b>დღე 2</b><span>კვირა</span><i>13 დეკემბერი</i></div>
+    <div class="stub"><b>დღე 3</b><span>ორშაბათი</span><i>14 დეკემბერი</i></div>
+    <div class="stub"><b>დღე 4</b><span>სამშაბათი</span><i>15 დეკემბერი</i></div>
+    <div class="stub"><b>დღე 5</b><span>ოთხშაბათი</span><i>16 დეკემბერი<br>გამოფრენა</i></div>
+  </div>
+</div></header>
+
+<style>
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.file{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.file .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}
+.file h3{margin:0;font-size:17px}.file p{margin:0;color:var(--mut);font-size:14.5px;flex:1}
+.dl{background:var(--pine2);color:#fff;align-self:flex-start}.dl:hover{background:var(--pine)}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+@media(max-width:760px){.files{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap">
+  <h2>1. ჩამოტვირთე მასალები</h2>
+  <p class="lead">სამივე ფაილი კომპიუტერში შეინახე. შემდეგ თითოეულს Claude-ში ატვირთავ.</p>
+  <div class="files">
+    <div class="file"><div class="ic" style="background:#b8402a">PDF</div><h3>ტურის ბროშურა</h3><p>5 დღის პროგრამა: აქტივობები და დრო.</p><button class="btn dl" data-f="brochure.pdf" data-n="რომი - ტურის ბროშურა.pdf">ჩამოტვირთვა</button></div>
+    <div class="file"><div class="ic" style="background:#2f7a4f">XLSX</div><h3>ხარჯების ცხრილი</h3><p>მოგზაურობის ხარჯები ევროში.</p><button class="btn dl" data-f="expenses.xlsx" data-n="რომი - ხარჯები.xlsx">ჩამოტვირთვა</button></div>
+    <div class="file"><div class="ic" style="background:#c98a1e">JPG</div><h3>რესტორნის მენიუ</h3><p>ტრატორიის მენიუს ფოტო.</p><button class="btn dl" data-f="menu.jpg" data-n="რომი - რესტორნის მენიუ.jpg">ჩამოტვირთვა</button></div>
+  </div>
+  <p class="note" id="dlnote" role="status"></p>
+</div></section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.num{width:44px;height:44px;border-radius:50%;background:var(--ochre);color:#2a1d07;font-weight:800;display:grid;place-items:center;font-size:18px}
+.steps h3{margin:2px 0 4px;font-size:17px}.steps p{margin:0;color:var(--mut)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--pine2);background:light-dark(#e3efe9,#1f3a33);border-radius:8px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+:root[data-theme=dark] .tag{color:#9fd3bf}
+.warn{margin-top:14px;border:1px solid light-dark(#f1d3a0,#5a4520);background:light-dark(#fdf6e8,#2a2213);border-radius:14px;padding:14px 18px;font-size:15px}
+.warn b{color:var(--brick)}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>2. შეასრულე Claude-ში</h2>
+  <p class="lead">გახსენი claude.ai და დაიწყე ახალი ჩატი. მთელი დავალება ერთ ჩატში შეასრულე, რომ ბოლოს Claude-ს ყველა ინფორმაცია ერთად ჰქონდეს.</p>
+  <ol class="steps">
+    <li><span class="num">1</span><div><h3>PDF-ის შეჯამება <span class="tag">ბროშურა</span></h3><p>ატვირთე ბროშურა და სთხოვე, მოკლედ შეაჯამოს, რა ხდება თითოეულ დღეს.</p></div></li>
+    <li><span class="num">2</span><div><h3>ცხრილის წაკითხვა და დიაგრამა <span class="tag">ცხრილი</span></h3><p>ატვირთე ცხრილი. სთხოვე, დაითვალოს ხარჯები დღეების მიხედვით და ააგოს დიაგრამა ხარჯების კატეგორიების მიხედვით.</p></div></li>
+    <li><span class="num">3</span><div><h3>სურათის აღწერა <span class="tag">მენიუ</span></h3><p>ატვირთე მენიუს ფოტო. ბროშურაში წერია, რას შეუკვეთავ მესამე დღეს ვახშმად. სთხოვე Claude-ს, მენიუდან დაითვალოს ვახშმის ხარჯი და ცხრილს მესამე დღის ხარჯად დაამატოს.</p></div></li>
+    <li><span class="num">4</span><div><h3>ვებ-ძიება წყაროებით <span class="tag">ამინდი</span></h3><p>სთხოვე, ინტერნეტში მოძებნოს რომის ამინდის პროგნოზი 12–16 დეკემბრისთვის, თითოეულ დღეზე ცალკე, და მიუთითოს წყარო.</p></div></li>
+    <li><span class="num">5</span><div><h3>Artifact-ის შექმნა <span class="tag">5-დღიანი გეგმა</span></h3><p>სთხოვე, შექმნას ინტერაქტიული გვერდი (Artifact): ზემოთ ხუთი ღილაკი, შაბათი–ოთხშაბათი, და თითოეულზე გადართვისას ჩანდეს იმ დღის აქტივობები დროით, ხარჯები და მათი ჯამი, და ამინდი.</p></div></li>
+    <li><span class="num">6</span><div><h3>სქრინები</h3><p>Artifact-ში თითოეულ დღეზე გადართე და გადაიღე სქრინი: Windows-ზე <b>Win + Shift + S</b>, Mac-ზე <b>Cmd + Shift + 4</b>. ხუთივე სქრინი ქვემოთ ატვირთე.</p></div></li>
+  </ol>
+  <div class="warn"><b>ყურადღება:</b> არ გამოიყენო incognito ჩატი. თითოეულ ნაბიჯზე ერთი მკაფიო მოთხოვნა დაწერე: უფასო ანგარიშზე შეტყობინებების ლიმიტია.</div>
+</div></section>
+
+<style>
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.slot{position:relative;border:2px dashed var(--line);border-radius:16px;background:var(--card);aspect-ratio:4/3.4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.slot:hover,.slot.over{border-color:var(--ochre)}
+.slot.sel{border-color:var(--pine2);border-style:solid}
+.slot b{font-size:15px}.slot small{color:var(--mut);font-size:13px;line-height:1.35;margin-top:4px}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#1d2326;border-radius:14px}
+.slot.has{border-style:solid;border-color:var(--pine2)}
+.slot .lab{position:absolute;left:8px;top:8px;background:var(--pine);color:#fff;font-size:13px;font-weight:600;border-radius:8px;padding:2px 8px;z-index:1}
+.slot .x{position:absolute;right:6px;top:6px;z-index:1;min-height:34px;width:34px;padding:0;justify-content:center;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:18px}
+.plus{width:40px;height:40px;border-radius:50%;background:light-dark(#e3efe9,#1f3a33);color:var(--pine2);display:grid;place-items:center;font-size:24px;font-weight:800;margin-bottom:6px}
+.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.prog{font-weight:600}.prog span{color:var(--pine2)}
+:root[data-theme=dark] .prog span{color:#9fd3bf}
+.go{background:var(--brick);color:#fff}.go:disabled{background:var(--line);color:var(--mut);cursor:not-allowed}
+#msg{width:100%;margin:0;font-size:14px;color:var(--mut)}#msg:empty{display:none}
+@media(max-width:900px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>3. ატვირთე 5 სქრინი</h2>
+  <p class="lead">დააჭირე უჯრას და აირჩიე ფაილი, გადმოათრიე სურათი, ან მონიშნე უჯრა და ჩასვი <b>Ctrl + V</b>-ით. გვერდი არ განაახლო, თორემ სქრინები წაიშლება.</p>
+  <div class="slots" id="slots"></div>
+  <input type="file" id="pick" accept="image/*" hidden>
+  <div class="bar">
+    <div class="prog" id="prog">ატვირთულია: <span>0 / 5</span></div>
+    <button class="go" id="go" disabled>PDF-ის ჩამოტვირთვა</button>
+    <p id="msg" role="status"></p>
+  </div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const DAYS=[["დღე 1","შაბათი","12 დეკემბერი"],["დღე 2","კვირა","13 დეკემბერი"],["დღე 3","ორშაბათი","14 დეკემბერი"],["დღე 4","სამშაბათი","15 დეკემბერი"],["დღე 5","ოთხშაბათი","16 დეკემბერი"]];
+const shots=[null,null,null,null,null];let sel=0,target=0;
+const $=id=>document.getElementById(id),slots=$("slots"),pick=$("pick"),msg=$("msg");
+let dlns=null;
+if(window.claude&&claude.use){claude.use("downloads").then(n=>{dlns=n}).catch(()=>{})}
+
+function render(){
+  slots.innerHTML=DAYS.map((d,i)=>shots[i]
+    ?`<div class="slot has${i===sel?' sel':''}" tabindex="0" data-i="${i}" aria-label="${d[1]}: სქრინი ატვირთულია"><span class="lab">${d[1]}</span><img alt="" src="${shots[i].url}"><button class="x" data-x="${i}" aria-label="წაშლა">×</button></div>`
+    :`<div class="slot${i===sel?' sel':''}" tabindex="0" data-i="${i}" aria-label="${d[1]}: სქრინის ატვირთვა"><div class="plus">+</div><b>${d[1]}</b><small>${d[0]} · ${d[2]}</small></div>`).join("");
+  const n=shots.filter(Boolean).length;
+  $("prog").innerHTML=`ატვირთულია: <span>${n} / 5</span>`;
+  $("go").disabled=n<5;
+}
+function setShot(i,file){
+  if(!file||!file.type.startsWith("image/")){msg.textContent="ეს ფაილი სურათი არ არის. ატვირთე PNG ან JPG.";return}
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{if(shots[i])URL.revokeObjectURL(shots[i].url);shots[i]={url,img};msg.textContent="";
+    const next=shots.findIndex(s=>!s);sel=next<0?i:next;render()};
+  img.onerror=()=>{msg.textContent="სურათი ვერ წაიკითხა. სცადე სხვა ფაილი."};
+  img.src=url;
+}
+slots.addEventListener("click",e=>{
+  const x=e.target.closest("[data-x]");
+  if(x){const i=+x.dataset.x;URL.revokeObjectURL(shots[i].url);shots[i]=null;sel=i;render();e.stopPropagation();return}
+  const s=e.target.closest(".slot");if(!s)return;
+  sel=target=+s.dataset.i;mark();pick.value="";pick.click();
+});
+slots.addEventListener("keydown",e=>{const s=e.target.closest(".slot");if(s&&(e.key==="Enter"||e.key===" ")){e.preventDefault();sel=target=+s.dataset.i;mark();pick.value="";pick.click()}});
+function mark(){slots.querySelectorAll(".slot").forEach(el=>el.classList.toggle("sel",+el.dataset.i===sel))}
+slots.addEventListener("focusin",e=>{const s=e.target.closest(".slot");if(s){sel=+s.dataset.i;mark()}});
+pick.addEventListener("change",()=>{if(pick.files[0])setShot(target,pick.files[0])});
+slots.addEventListener("dragover",e=>{const s=e.target.closest(".slot");if(s){e.preventDefault();s.classList.add("over")}});
+slots.addEventListener("dragleave",e=>{const s=e.target.closest(".slot");if(s)s.classList.remove("over")});
+slots.addEventListener("drop",e=>{const s=e.target.closest(".slot");if(!s)return;e.preventDefault();setShot(+s.dataset.i,e.dataTransfer.files[0])});
+document.addEventListener("paste",e=>{
+  const it=[...(e.clipboardData?.items||[])].find(t=>t.type.startsWith("image/"));
+  if(it){e.preventDefault();setShot(sel,it.getAsFile())}
+});
+
+async function save(name,blob,note){
+  if(dlns){
+    try{await dlns.save({filename:name,data:blob});note.textContent="";return true}
+    catch(err){if(err&&err.code==="declined"){note.textContent="ჩამოტვირთვა გაუქმდა.";return false}
+      if(err&&err.code==="rate_limited"){note.textContent="ცოტა დაიცადე და თავიდან სცადე.";return false}}
+  }
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+  return true;
+}
+document.querySelectorAll(".dl").forEach(b=>b.addEventListener("click",async()=>{
+  const note=$("dlnote");note.textContent="იტვირთება…";
+  try{const r=await fetch(b.dataset.f);if(!r.ok)throw 0;let blob=await r.blob();
+    if(b.dataset.b64){const t=(await blob.text()).trim(),bin=atob(t),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);blob=new Blob([u],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}await save(b.dataset.n,blob,note);if(note.textContent==="იტვირთება…")note.textContent=""}
+  catch(_){note.textContent="ფაილი ვერ ჩამოიტვირთა. სცადე თავიდან."}
+}));
+
+function wrapText(c,t,x,y,maxW,lh){let line="",yy=y;for(const w of t.split(" ")){const test=line?line+" "+w:w;if(c.measureText(test).width>maxW&&line){c.fillText(line,x,yy);line=w;yy+=lh}else line=test}c.fillText(line,x,yy);return yy}
+async function buildPdf(){
+  try{await Promise.all([document.fonts.load('800 40px "Noto Sans Georgian"'),document.fonts.load('400 20px "Noto Sans Georgian"')])}catch(_){}
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
+  const W=1754,H=1240,F='"Noto Sans Georgian",sans-serif';
+  const now=new Date(),stamp=now.toLocaleDateString("ka-GE")+" "+now.toLocaleTimeString("ka-GE",{hour:"2-digit",minute:"2-digit"});
+  for(let i=0;i<5;i++){
+    const cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+    c.fillStyle="#fff";c.fillRect(0,0,W,H);
+    c.fillStyle="#24493f";c.fillRect(0,0,W,150);
+    c.fillStyle="#e3a53b";c.font=`800 26px ${F}`;c.fillText("პრაქტიკული დავალება 5 · 5 დღე რომში",60,58);
+    c.fillStyle="#fff";c.font=`800 48px ${F}`;c.fillText(`${DAYS[i][0]} · ${DAYS[i][1]}, ${DAYS[i][2]}`,60,118);
+    c.fillStyle="#d5e1db";c.font=`400 22px ${F}`;c.textAlign="right";c.fillText(`${i+1} / 5`,W-60,118);c.textAlign="left";
+    const img=shots[i].img,bx=60,by=190,bw=W-120,bh=H-by-90,s=Math.min(bw/img.width,bh/img.height),iw=img.width*s,ih=img.height*s;
+    const ix=bx+(bw-iw)/2,iy=by+(bh-ih)/2;
+    c.fillStyle="#e2e6e4";c.fillRect(ix-2,iy-2,iw+4,ih+4);c.drawImage(img,ix,iy,iw,ih);
+    c.fillStyle="#5b6669";c.font=`400 20px ${F}`;c.fillText(`შექმნილია: ${stamp}`,60,H-40);
+    doc.addImage(cv.toDataURL("image/jpeg",0.88),"JPEG",0,0,297,210);
+    if(i<4)doc.addPage();
+  }
+  return doc.output("blob");
+}
+$("go").addEventListener("click",async()=>{
+  const b=$("go");if(shots.some(s=>!s))return;b.disabled=true;b.textContent="მზადდება…";msg.textContent="";
+  try{const blob=await buildPdf();const ok=await save("5 დღე რომში - დავალება.pdf",blob,msg);if(ok&&!msg.textContent)msg.textContent="PDF მზადაა. ატვირთე ის პორტალზე."}
+  catch(_){msg.textContent="PDF ვერ შეიქმნა. სცადე თავიდან."}
+  b.textContent="PDF-ის ჩამოტვირთვა";b.disabled=false;
+});
+render();
+}
+</script>
+</body>
+</html>
