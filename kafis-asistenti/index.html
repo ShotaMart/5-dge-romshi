@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>კაფის ასისტენტი: მენიუდან შეკვეთამდე</title>
+<meta name="claude:search" content="A step-by-step practical in Georgian where students build an ordering assistant for a fictional café, City Cup (ქალაქის ფინჯანი). They load three café PDFs into a Gemini notebook, ask questions with citations, generate a Georgian Audio Overview, write a Gemini skill, call it with @ inside the notebook and submit one screenshot of the finished order with its total. Also known as the café assistant practical, Gemini Notebook and Skills lab, lecture 11.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Georgian:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1014);--ink:light-dark(#111827,#f3f4f6);--body:light-dark(#4b5563,#c3c8d0);--red:light-dark(#d52b1e,#ff5a4a);--rf:light-dark(#fef2f2,#2a1414);--rl:light-dark(#fecaca,#5b2420);--card:light-dark(#f8fafc,#161a21);--line:light-dark(#e2e8f0,#2a303a);--muted:light-dark(#6b7280,#9aa3af);--navy:#0f172a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Sans Georgian",Inter,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:10px}h3{font-size:19px;font-weight:700}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--red)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{color:#ffe9e7;font-size:17px}.hero ol{margin:14px 0 0;padding-left:22px}.hero li{margin:4px 0}
+.mark{display:inline-flex;gap:3px;margin-bottom:18px}.mark i{display:block;width:14px;height:14px;background:#fff}.mark i:nth-child(2){margin-top:14px}
+.chat{background:#fff;color:#1f2937;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.2);font-size:14px}
+.chat .top{display:flex;gap:8px;align-items:center;padding:10px 14px;background:#f1f5f9;font:600 13px Inter,"Noto Sans Georgian",sans-serif;color:#64748b}
+.chat .top b{color:#6f4a32}
+.msgs{padding:16px;display:grid;gap:10px}
+.me{justify-self:end;background:#eef2ff;border-radius:14px 14px 4px 14px;padding:8px 12px;max-width:85%}
+.me span{color:#4f46e5;font-weight:700}
+.ai{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px 14px 14px 4px;padding:10px 12px}
+.ai table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px}
+.ai td{padding:3px 0;border-bottom:1px dashed #e2e8f0}.ai td:last-child{text-align:right}
+.ai tr.sum td{font-weight:800;border-bottom:0;color:#6f4a32}
+.cap{font-size:13px;color:#ffe9e7;margin-top:10px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+nav.scroll{display:flex;gap:8px;white-space:nowrap;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+nav.scroll a:hover{border-color:var(--red);color:var(--red)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{border-bottom:1px solid var(--line)}
+.kick{color:var(--red);font-weight:700;font-size:15px;margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:700}
+.ui{display:inline-block;font:600 14px Inter,"Noto Sans Georgian",sans-serif;padding:1px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+.hints{display:grid;gap:8px}.hints h3{font-size:16px;margin-bottom:2px}
+details{background:var(--rf);border:1px solid var(--rl);border-radius:12px}
+summary{cursor:pointer;font-weight:600;padding:12px 14px;min-height:44px;list-style:none;display:flex;gap:8px;align-items:center}
+summary::-webkit-details-marker{display:none}summary::before{content:"?";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:14px}
+details[open] summary::before{content:"−"}
+details div{padding:0 14px 12px 46px;color:var(--body)}details p{margin:0 0 8px}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:16px}
+.file{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink);min-height:64px}
+.file:hover{border-color:var(--red)}
+.file i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:var(--red);color:#fff;font:700 12px Inter,sans-serif;font-style:normal}
+.file b{display:block}.file small{color:var(--muted)}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.check label{display:flex;gap:10px;align-items:center;min-height:44px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--red);flex:none}
+.note{color:var(--muted);font-size:14px}
+.key{background:var(--navy);color:#fff;border:2px solid var(--red);border-radius:18px;padding:18px}
+.key .lbl{color:#fca5a5;font-weight:700;font-size:14px;margin-bottom:6px}
+.key ul{margin:0;padding-left:20px}.key li{margin:4px 0}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="band hero"><div class="wrap">
+ <div>
+  <div class="mark" aria-hidden="true"><i></i><i></i></div>
+  <h1>კაფის ასისტენტი: მენიუდან შეკვეთამდე</h1>
+  <p style="margin-top:14px">კაფე „ქალაქის ფინჯანის“ 3 ფაილს Gemini-ს notebook-ში ჩატვირთავ, მერე ააწყობ Skill-ს, რომელიც კლიენტს შეკვეთაში ეხმარება, სთავაზობს და კითხვებზე პასუხობს. ჩასაბარებელია ერთი სქრინი: შედგენილი შეკვეთა ჯამით.</p>
+  <ol>
+   <li>კაფის 3 ფაილის ჩამოტვირთვა</li>
+   <li>Notebook და კითხვები</li>
+   <li>Audio Overview ქართულად</li>
+   <li>Skill „შეკვეთა“</li>
+   <li>შეკვეთა notebook-ში</li>
+   <li>სქრინი და ჩაბარება</li>
+  </ol>
+ </div>
+ <div>
+  <div class="chat" aria-label="როგორ შეიძლება გამოიყურებოდეს შედეგი">
+   <div class="top"><span aria-hidden="true">☕</span><b>ქალაქის ფინჯანი</b> · notebook</div>
+   <div class="msgs">
+    <div class="me"><span>@შეკვეთა</span> ორზე მინდა, მიტანით…</div>
+    <div class="ai">შეკვეთის შეჯამება:
+     <table>
+      <tr><td>კაპუჩინო M</td><td>7 ₾</td></tr>
+      <tr><td>ჩიზქეიქი</td><td>9 ₾</td></tr>
+      <tr><td>კრუასანი კარაქით</td><td>6 ₾</td></tr>
+      <tr><td>ფასდაკლება (ყავა + დესერტი)</td><td>−1.60 ₾</td></tr>
+      <tr><td>მიტანა</td><td>4 ₾</td></tr>
+      <tr class="sum"><td>ჯამი</td><td>24.40 ₾</td></tr>
+     </table>
+    </div>
+   </div>
+  </div>
+  <div class="cap">ასე შეიძლება გამოიყურებოდეს შენი შეკვეთის ბოლო ნაწილი. შენი ასისტენტი სხვანაირად დაწერს, ეს ნორმალურია.</div>
+ </div>
+</div></header>
+
+<nav class="scroll" aria-label="ნაბიჯები"><a href="#s0">0. ფაილები</a><a href="#s1">1. Notebook</a><a href="#s2">2. Audio</a><a href="#s3">3. Skill</a><a href="#s4">4. შეკვეთა</a><a href="#s5">5. ჩაბარება</a></nav>
+
+<section class="band" id="s0"><div class="wrap">
+ <div class="kick">ნაბიჯი 0</div>
+ <h2>ჩამოტვირთე კაფის 3 ფაილი</h2>
+ <p>„ქალაქის ფინჯანი“ გამოგონილი კაფეა. ეს ფაილები შენი ასისტენტის ერთადერთი ცოდნის წყაროა.</p>
+ <div class="files">
+  <a class="file" href="https://drive.usercontent.google.com/download?id=19EDTwca_k8OWc_mteImBcV0s8Hhy2Udh&amp;export=download"><i>PDF</i><span><b>1 - მენიუ</b><small>ფასები, ზომები, დანამატები</small></span></a>
+  <a class="file" href="https://drive.usercontent.google.com/download?id=13x9CXbGRSllF3TrQeBrZWTv2T1J7KPcs&amp;export=download"><i>PDF</i><span><b>2 - შემადგენლობა და ალერგენები</b><small>ვეგანური, უგლუტენო, თხილი</small></span></a>
+  <a class="file" href="https://drive.usercontent.google.com/download?id=1_tlPRt306nKqdS1thTURUU9Ds3gphS1w&amp;export=download"><i>PDF</i><span><b>3 - კაფის წესები</b><small>საათები, მიტანა, აქციები</small></span></a>
+ </div>
+ <p class="note" style="margin-top:12px">თუ ჩამოტვირთვა არ დაიწყო, გახსენი <a href="https://drive.google.com/drive/folders/1InrvVwiqQJuWRvnmJc6W55mlvsVrXi_3">Google Drive-ის საქაღალდე</a> და იქიდან ჩამოტვირთე.</p>
+</div></section>
+
+<section class="band" id="s1"><div class="wrap">
+ <div class="kick">ნაბიჯი 1 · Notebook</div>
+ <h2>შექმენი notebook და დაუსვი კითხვები</h2>
+ <div class="grid2">
+  <ol class="steps">
+   <li><div>გახსენი <b>gemini.google.com</b> და შედი Google ანგარიშით.</div></li>
+   <li><div>მარცხენა პანელში, <span class="ui">Notebooks</span>-ის ქვეშ, დააჭირე <span class="ui">New notebook</span>-ს.</div></li>
+   <li><div>სახელად ჩაწერე <b>ქალაქის ფინჯანი</b> და დააჭირე ისარს.</div></li>
+   <li><div>მარჯვნივ დააჭირე <span class="ui">Add sources</span> → <span class="ui">Upload files</span> და აირჩიე სამივე PDF. დაელოდე, სანამ „Processing“ გაქრება, და დახურე ფანჯარა.</div></li>
+   <li><div>notebook-ის ველში დაუსვი <b>3 საკუთარი კითხვა</b> კაფეზე. ერთი კითხვა იყოს ისეთზე, რაც ფაილებში არ წერია.</div></li>
+   <li><div>პასუხის ქვეშ ნახე წყაროს ნიშანი (მაგ. <span class="ui">1 - მენიუ.pdf</span>) და დააჭირე: ჩანს, საიდან აიღო პასუხი.</div></li>
+  </ol>
+  <div class="hints">
+   <h3>მინიშნებები</h3>
+   <details><summary>Notebooks პანელში არ ჩანს</summary><div><p>მარცხენა პანელი შეიძლება დაკეცილი იყოს: ზედა მარცხენა კუთხეში დააჭირე პანელის ხატულას. Notebooks სიის თავში <span class="ui">New notebook</span> უნდა ჩანდეს.</p></div></details>
+   <details><summary>რა ვიკითხო?</summary><div><p>იფიქრე, რას იკითხავდა კაფის ნამდვილი კლიენტი: ფასი, შემადგენლობა, მიტანა, აქცია. ფაილებში რაც არ წერია, იმაზე კითხვით ამოწმებ, მოიგონებს თუ არა ასისტენტი პასუხს.</p></div></details>
+   <details><summary>პასუხი ინგლისურად მოვიდა</summary><div><p>კითხვა ქართულად დაწერე ან დაამატე: „ქართულად მიპასუხე“.</p></div></details>
+   <details><summary>ლიმიტის შეტყობინება მომივიდა</summary><div><p>უფასო ანგარიშს გამოყენების ლიმიტი აქვს. ჰკითხე ლექტორს: შეიძლება სხვა Google ანგარიშით გააგრძელო.</p></div></details>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="s2"><div class="wrap">
+ <div class="kick">ნაბიჯი 2 · Audio Overview</div>
+ <h2>შექმენი აუდიო მიმოხილვა ქართულად</h2>
+ <div class="grid2">
+  <ol class="steps">
+   <li><div>notebook-ის გვერდზე, ზედა მარჯვენა კუთხეში, დააჭირე <span class="ui">Gemini Notebook ↗</span>-ს. იგივე notebook ცალკე აპში გაიხსნება.</div></li>
+   <li><div>გადადი <span class="ui">Studio</span>-ში და დააჭირე <span class="ui">Audio Overview</span>-ს.</div></li>
+   <li><div><span class="ui">Choose language</span>-ში აირჩიე <b>ქართული</b>. ფორმატად აირჩიე <span class="ui">Brief</span> (მოკლე, სწრაფად მზადდება).</div></li>
+   <li><div>დააჭირე <span class="ui">Generate now</span>-ს. მომზადებას რამდენიმე წუთი სჭირდება, ამიტომ ამ დროს ნაბიჯი 3-ზე გადადი.</div></li>
+   <li><div>როცა მზად იქნება, დაბრუნდი ამ ჩანართზე და მოუსმინე 1 წუთს.</div></li>
+  </ol>
+  <div class="hints">
+   <h3>მინიშნებები</h3>
+   <details><summary>Studio არ ჩანს</summary><div><p>ვიწრო ფანჯარაზე ზემოთ სამი ჩანართია: <span class="ui">Sources</span>, <span class="ui">Chat</span>, <span class="ui">Studio</span>. ფართო ეკრანზე Studio მარჯვენა სვეტშია.</p></div></details>
+   <details><summary>ენის არჩევის ველი არ გამოჩნდა</summary><div><p>Audio Overview-ზე დაჭერისას უნდა გაიხსნოს ფანჯარა <span class="ui">Customize Audio Overview</span>, სადაც ენა ირჩევა. თუ აუდიო პირდაპირ ინგლისურად დაიწყო, დაელოდე, მერე Audio Overview ხელახლა გახსენი და ენა შეცვალე.</p></div></details>
+   <details><summary>აუდიო ჯერ კიდევ მზადდება</summary><div><p>ეს ნორმალურია, „Come back in a few minutes“ წერია. გააგრძელე შემდეგი ნაბიჯი და მერე დაბრუნდი.</p></div></details>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="s3"><div class="wrap">
+ <div class="kick">ნაბიჯი 3 · Skill</div>
+ <h2>ააწყე Skill „შეკვეთა“</h2>
+ <div class="grid2">
+  <div style="display:grid;gap:16px">
+   <ol class="steps">
+    <li><div>gemini.google.com-ზე მარცხნივ დააჭირე <span class="ui">More</span> → <span class="ui">Customize</span>, ზემოთ კი <span class="ui">Skills</span>.</div></li>
+    <li><div>დააჭირე <span class="ui">Create</span> → <span class="ui">Create manually</span>.</div></li>
+    <li><div><span class="ui">Name</span>: <b>შეკვეთა</b>. <span class="ui">Description</span>: ერთ წინადადებაში, რას აკეთებს ასისტენტი და როდის გამოიყენოს.</div></li>
+    <li><div><span class="ui">Instructions</span>: <b>შენი სიტყვებით</b> დაწერე, როგორ მოიქცეს ასისტენტი. მარჯვნივ მოცემული სია დაგეხმარება.</div></li>
+    <li><div>დააჭირე <span class="ui">Create</span>-ს. Skill სიაში გამოჩნდება.</div></li>
+   </ol>
+  </div>
+  <div style="display:grid;gap:16px">
+   <div class="card">
+    <h3>რას უნდა აკეთებდეს ასისტენტი</h3>
+    <p class="note" style="margin:6px 0 12px">მონიშნე, რაც შენს ინსტრუქციაში უკვე წერია.</p>
+    <ul class="check" id="checks"></ul>
+   </div>
+   <div class="hints">
+    <h3>მინიშნებები</h3>
+    <details><summary>ფაილები Skill-ს უნდა მივამაგრო?</summary><div><p>არა. კაფის ცოდნა notebook-შია, Skill-ში მხოლოდ ქცევის წესებს წერ. Skill-ს notebook-ის შიგნით გამოიყენებ (ნაბიჯი 4).</p></div></details>
+    <details><summary>More მენიუში Customize არ ჩანს</summary><div><p>მარცხენა პანელის <span class="ui">More</span>-ზე დაჭერისას ჩამონათვალი გამოდის: <span class="ui">Customize</span>, <span class="ui">Videos</span>, <span class="ui">Labs</span>. ან პირდაპირ გახსენი gemini.google.com/customize/skills.</p></div></details>
+    <details><summary>ინსტრუქცია რამდენად გრძელი იყოს?</summary><div><p>5–8 წინადადება საკმარისია. მერე, ტესტის შემდეგ, შეგიძლია შეასწორო: Skills სიაში დააჭირე შენს Skill-ს, შეცვალე და <span class="ui">Save</span>.</p></div></details>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="s4"><div class="wrap">
+ <div class="kick">ნაბიჯი 4 · შეკვეთა</div>
+ <h2>შეუკვეთე ასისტენტთან</h2>
+ <div class="grid2">
+  <ol class="steps">
+   <li><div>gemini.google.com-ზე მარცხნივ, <span class="ui">Notebooks</span>-ში, გახსენი <b>ქალაქის ფინჯანი</b>.</div></li>
+   <li><div>notebook-ის ველში დაწერე <span class="ui">@</span> და სიიდან აირჩიე <b>შეკვეთა</b>.</div></li>
+   <li><div>იყავი კლიენტი: შეუკვეთე <b>ორ ადამიანზე, მიტანით</b>. ერთი კითხვაც დაუსვი და ერთ შეთავაზებას დაეთანხმე.</div></li>
+   <li><div>ბოლოს სთხოვე, შეკვეთა შეაჯამოს. ცხრილში უნდა ჩანდეს პოზიციები, ფასები, ფასდაკლება, მიტანა და ჯამი.</div></li>
+   <li><div>ჯამი მენიუსთან გადაამოწმე. თუ რამე არასწორია, Skill-ის ინსტრუქცია შეასწორე და თავიდან სცადე.</div></li>
+  </ol>
+  <div class="hints">
+   <h3>მინიშნებები</h3>
+   <details><summary>„/“ დავწერე და Skill არ გამოჩნდა</summary><div><p>Gemini-ში Skill ახლა <span class="ui">@</span>-ით იძახება. ეკრანზე ასეც წერია: „/ is now @“.</p></div></details>
+   <details><summary>ასისტენტი ამბობს, რომ ფაილები არ აქვს</summary><div><p>ესე იგი ჩვეულებრივ ჩატში წერ და არა notebook-ში. გახსენი notebook „ქალაქის ფინჯანი“ და იქ დაწერე @შეკვეთა.</p></div></details>
+   <details><summary>Skill სიაში არ ჩანს</summary><div><p>გვერდი განაახლე (<span class="ui">F5</span>). თუ მაინც არ ჩანს, შეამოწმე Customize → Skills-ში, რომ შენახულია.</p></div></details>
+   <details><summary>როგორ გადავამოწმო ჯამი?</summary><div><p>მენიუს PDF-ში ნახე თითოეული ფასი. აქცია „ყავა + დესერტი“ მხოლოდ ამ წყვილს აკლებს 10%-ს. მიტანა 4 ₾-ია, 40 ₾-დან კი უფასო.</p></div></details>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="s5"><div class="wrap">
+ <div class="kick">ნაბიჯი 5 · ჩაბარება</div>
+ <h2>გადაიღე ერთი სქრინი</h2>
+ <div class="grid2">
+  <div class="key">
+   <div class="lbl">ᲡᲥᲠᲘᲜᲖᲔ ᲣᲜᲓᲐ ᲩᲐᲜᲓᲔᲡ</div>
+   <ul><li>შენი შეტყობინება <b>@შეკვეთა</b>-ით;</li><li>შეკვეთის საბოლოო ცხრილი ჯამით.</li></ul>
+   <p class="note" style="margin:12px 0 0;color:#cbd5e1">Windows: Win + Shift + S · Mac: Cmd + Shift + 4. შეინახე PNG ან JPG ფორმატში და ატვირთე იქ, სადაც ლექტორი გეტყვის.</p>
+  </div>
+  <div class="hints">
+   <h3>მინიშნებები</h3>
+   <details><summary>ყველაფერი ერთ სქრინზე არ ეტევა</summary><div><p>ბრაუზერი დააპატარავე: <span class="ui">Ctrl</span> და <span class="ui">−</span> (Mac-ზე <span class="ui">Cmd</span> და <span class="ui">−</span>). <span class="ui">Ctrl</span> და <span class="ui">0</span> ჩვეულ ზომას დაგიბრუნებს.</p></div></details>
+   <details><summary>სქრინი სად შეინახა?</summary><div><p>Win + Shift + S სურათს ბუფერში ინახავს: დააჭირე შეტყობინებას და შეინახე, ან პირდაპირ ჩასვი (Ctrl + V) იქ, სადაც ტვირთავ.</p></div></details>
+  </div>
+ </div>
+</div></section>
+
+<footer>შესავალი ხელოვნურ ინტელექტში · ლექცია 11 · Gemini II. „ქალაქის ფინჯანი“ გამოგონილი კაფეა. ნაბიჯები გადამოწმდა უფასო Gemini ანგარიშზე 13.12.2026.</footer>
+
+<script>
+{
+const KEY="sw-cafe-skill-v1";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){st={}}
+const C=[["c1","მიესალმება და ეკითხება, რა სურს"],["c2","სთავაზობს 1–2 რამეს (აქცია, დესერტი)"],["c3","პასუხობს მხოლოდ კაფის ფაილებით"],["c4","რაც ფაილებში არ წერია, ამბობს, რომ არ იცის"],["c5","მიტანისას ამოწმებს ზონას და მინიმალურ შეკვეთას"],["c6","ბოლოს შეკვეთას ცხრილად აჯამებს, ჯამით"]];
+const ul=document.getElementById("checks");
+ul.innerHTML=C.map(([k,t])=>`<li><label><input type="checkbox" id="${k}">${t}</label></li>`).join("");
+for(const [k] of C)document.getElementById(k).checked=!!st[k];
+ul.addEventListener("change",()=>{for(const [k] of C)st[k]=document.getElementById(k).checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}});
+}
+</script>
+</body>
+</html>
