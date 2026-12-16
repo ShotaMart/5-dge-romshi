@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>„მთის ბუდე“: კვარტლის რეპორტი Gemini Notebook-ით</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Georgian:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1014);--ink:light-dark(#111827,#f3f4f6);--body:light-dark(#4b5563,#c3c8d0);--red:light-dark(#d52b1e,#ff5a4a);--rf:light-dark(#fef2f2,#2a1414);--rl:light-dark(#fecaca,#5b2420);--card:light-dark(#f8fafc,#161a21);--line:light-dark(#e2e8f0,#2a303a);--muted:light-dark(#6b7280,#9aa3af);--navy:#0f172a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Sans Georgian",Inter,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:10px}h3{font-size:19px;font-weight:700}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--red)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{color:#ffe9e7;font-size:17px}.hero ol{margin:14px 0 0;padding-left:22px}.hero li{margin:4px 0}
+.mark{display:inline-flex;gap:3px;margin-bottom:18px}.mark i{display:block;width:14px;height:14px;background:#fff}.mark i:nth-child(2){margin-top:14px}
+.chat{background:#fff;color:#1f2937;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.2);font-size:14px}
+.chat .top{display:flex;gap:8px;align-items:center;padding:10px 14px;background:#f1f5f9;font:600 13px Inter,"Noto Sans Georgian",sans-serif;color:#64748b}
+.chat .top b{color:#6f4a32}
+.msgs{padding:16px;display:grid;gap:10px}
+.me{justify-self:end;background:#eef2ff;border-radius:14px 14px 4px 14px;padding:8px 12px;max-width:85%}
+.me span{color:#4f46e5;font-weight:700}
+.ai{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px 14px 14px 4px;padding:10px 12px}
+.ai table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px}
+.ai td{padding:3px 0;border-bottom:1px dashed #e2e8f0}.ai td:last-child{text-align:right}
+.ai tr.sum td{font-weight:800;border-bottom:0;color:#6f4a32}
+.cap{font-size:13px;color:#ffe9e7;margin-top:10px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+nav.scroll{display:flex;gap:8px;white-space:nowrap;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+nav.scroll a:hover{border-color:var(--red);color:var(--red)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{border-bottom:1px solid var(--line)}
+.kick{color:var(--red);font-weight:700;font-size:15px;margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:700}
+.ui{display:inline-block;font:600 14px Inter,"Noto Sans Georgian",sans-serif;padding:1px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+.hints{display:grid;gap:8px}.hints h3{font-size:16px;margin-bottom:2px}
+details{background:var(--rf);border:1px solid var(--rl);border-radius:12px}
+summary{cursor:pointer;font-weight:600;padding:12px 14px;min-height:44px;list-style:none;display:flex;gap:8px;align-items:center}
+summary::-webkit-details-marker{display:none}summary::before{content:"?";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:14px}
+details[open] summary::before{content:"−"}
+details div{padding:0 14px 12px 46px;color:var(--body)}details p{margin:0 0 8px}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:16px}
+.file{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink);min-height:64px}
+.file:hover{border-color:var(--red)}
+.file i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:var(--red);color:#fff;font:700 12px Inter,sans-serif;font-style:normal}
+.file b{display:block}.file small{color:var(--muted)}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.check label{display:flex;gap:10px;align-items:center;min-height:44px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--red);flex:none}
+.note{color:var(--muted);font-size:14px}
+.key{background:var(--navy);color:#fff;border:2px solid var(--red);border-radius:18px;padding:18px}
+.key .lbl{color:#fca5a5;font-weight:700;font-size:14px;margin-bottom:6px}
+.key ul{margin:0;padding-left:20px}.key li{margin:4px 0}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--muted)}
+
+.chat .top b{color:#1a73e8}
+.doc{display:flex;gap:10px;align-items:center;margin-top:6px}
+.doc i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;color:#fff;font:700 13px Inter,sans-serif;font-style:normal}
+.doc b{display:block;font-size:14px}.doc small{color:#64748b;font-size:12px}
+.col{display:grid;gap:16px;align-content:start}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.slot{position:relative;border:2px dashed var(--line);border-radius:16px;background:var(--card);aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;cursor:pointer}
+.slot:hover,.slot.over,.slot.sel{border-color:var(--red)}
+.slot b{font-size:15px}.slot small{color:var(--muted);font-size:13px;margin-top:4px}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#1d2326;border-radius:14px}
+.slot.has{border-style:solid}
+.slot .lab{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;font-size:13px;font-weight:600;border-radius:8px;padding:2px 8px;z-index:1}
+.slot .x{position:absolute;right:6px;top:6px;z-index:1;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:18px;cursor:pointer}
+.plus{width:40px;height:40px;border-radius:50%;background:var(--rf);color:var(--red);display:grid;place-items:center;font-size:24px;font-weight:800;margin-bottom:6px}
+.slot:focus-visible,.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:48px;padding:10px 22px;cursor:pointer;background:var(--red);color:#fff}
+.btn:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+.status{font-size:14px;color:var(--muted);margin-top:8px}
+@media(max-width:800px){.shots{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band hero"><div class="wrap">
+ <div>
+  <div class="mark" aria-hidden="true"><i></i><i></i></div>
+  <h1>„მთის ბუდე“: კვარტლის რეპორტი Gemini Notebook-ით</h1>
+  <p style="margin-top:14px">„მთის ბუდის“ გუნდი შეიკრიბა და შეთანხმდა, რა უნდა შევიდეს მესამე კვარტლის რეპორტში. შენ გაქვს შეხვედრის ჩანაწერი და ფინანსური ცხრილი. ორივეს შენს Google Drive-ზე ატვირთავ, Gemini-ს Notebook-ს მიაბამ და მისი დახმარებით მოამზადებ საბოლოო რეპორტს და ინფოგრაფიკას. ჩასაბარებელია PDF სამი სქრინით.</p>
+  <ol>
+   <li>ფაილების ჩამოტვირთვა</li>
+   <li>ატვირთვა Google Drive-ზე</li>
+   <li>Notebook და წყაროები</li>
+   <li>შეხვედრიდან 5 პუნქტი</li>
+   <li>საბოლოო რეპორტი</li>
+   <li>ინფოგრაფიკა</li>
+   <li>სქრინები და PDF</li>
+  </ol>
+ </div>
+ <div>
+  <div class="chat" aria-label="როგორ გამოიყურება სამუშაო">
+   <div class="top"><span aria-hidden="true">✦</span><b>Gemini</b> · Notebook „მთის ბუდე - Q3 რეპორტი“</div>
+   <div class="msgs">
+    <div class="ai">
+     <div style="font:700 12px Inter,'Noto Sans Georgian',sans-serif;color:#64748b">წყაროები Drive-იდან</div>
+     <div class="doc"><i style="background:#1a73e8">D</i><span><b>შეხვედრის ჩანაწერი</b><small>Google Drive · 7 მონაწილე</small></span></div>
+     <div class="doc"><i style="background:#188038">S</i><span><b>ფინანსური რეპორტი Q3</b><small>Google Drive · ციფრები</small></span></div>
+    </div>
+    <div class="me">შენი კითხვები და ინსტრუქციები, შენი სიტყვებით…</div>
+    <div class="ai">
+     <div class="doc"><i style="background:#d52b1e">5</i><span><b>5 პუნქტი რეპორტისთვის</b><small>წყაროს ნიშნებით</small></span></div>
+     <div class="doc"><i style="background:#7c3aed">R</i><span><b>საბოლოო რეპორტი</b><small>Studio · Reports</small></span></div>
+     <div class="doc"><i style="background:#ea8600">i</i><span><b>ინფოგრაფიკა</b><small>Studio · Infographic</small></span></div>
+    </div>
+   </div>
+  </div>
+  <div class="cap">ბოლოს ეს სამი შედეგი უნდა გქონდეს. შიგთავსს შენ და Gemini ერთად ქმნით, ამიტომ ყველასთან სხვანაირი იქნება.</div>
+ </div>
+</div></header>
+
+<nav class="scroll" aria-label="ნაბიჯები"><a href="#s0">0. ფაილები</a><a href="#s1">1. Drive</a><a href="#s2">2. Notebook</a><a href="#s3">3. 5 პუნქტი</a><a href="#s4">4. რეპორტი</a><a href="#s5">5. ინფოგრაფიკა</a><a href="#s6">6. ჩაბარება</a></nav>
+
+<section class="band" id="s0"><div class="wrap">
+ <div class="kick">ნაბიჯი 0 · ფაილები</div>
+ <h2>ჩამოტვირთე ორი ფაილი</h2>
+ <p>„მთის ბუდე“ გამოგონილი საოჯახო სასტუმროა სტეფანწმინდაში. შეხვედრაზე იყვნენ ორი დამფუძნებელი და ხუთი თანამშრომელი: დირექტორი, ფინანსური მენეჯერი, მარკეტინგის მენეჯერი, ოპერაციების მენეჯერი და შეფ-მზარეული.</p>
+ <div class="files">
+  <a class="file" href="files/shekhvedra-q3.docx" download="შეხვედრის ჩანაწერი - Q3 რეპორტი.docx"><i>DOCX</i><span><b>შეხვედრის ჩანაწერი</b><small>6 ოქტომბერი · 3 გვერდი</small></span></a>
+  <a class="file" href="files/finansuri-reporti-q3.xlsx" download="ფინანსური რეპორტი - Q3 2026.xlsx"><i>XLSX</i><span><b>ფინანსური რეპორტი Q3</b><small>ივლისი–სექტემბერი · მხოლოდ ციფრები</small></span></a>
+ </div>
+ <p class="note" style="margin-top:12px">ფაილები შენს კომპიუტერში, „Downloads“ საქაღალდეში ჩაიტვირთება. შემდეგ ნაბიჯში მათ Drive-ზე ატვირთავ.</p>
+</div></section>
+
+<section class="band" id="s1"><div class="wrap">
+ <div class="kick">ნაბიჯი 1 · Google Drive</div>
+ <h2>ატვირთე ფაილები შენს Drive-ზე</h2>
+ <div class="grid2">
+  <ol class="steps">
+   <li><div>გახსენი <b>drive.google.com</b> და შედი შენი Google ანგარიშით.</div></li>
+   <li><div>ზედა მარცხენა კუთხეში დააჭირე <span class="ui">+ New</span> → <span class="ui">New folder</span>, დაარქვი <b>მთის ბუდე</b> და დააჭირე <span class="ui">Create</span>-ს.</div></li>
+   <li><div>გახსენი ეს საქაღალდე. დააჭირე <span class="ui">+ New</span> → <span class="ui">File upload</span>.</div></li>
+   <li><div>„Downloads“-ში მონიშნე ორივე ფაილი (<span class="ui">Ctrl</span> დაჭერით) და დააჭირე <span class="ui">Open</span>-ს.</div></li>
+   <li><div>დაელოდე, სანამ ქვედა მარჯვენა კუთხეში „2 uploads complete“ გამოჩნდება. ორივე ფაილი საქაღალდეში უნდა ჩანდეს.</div></li>
+   <li><div><b>ცხრილი გადააქციე Google Sheets-ად</b> (Notebook .xlsx ფაილს Drive-იდან ვერ ხედავს): მარჯვენა ღილაკით დააჭირე ფაილს „ფინანსური რეპორტი - Q3 2026.xlsx“ → <span class="ui">Open with</span> → <span class="ui">Google Sheets</span>.</div></li>
+   <li><div>გახსნილ ცხრილში დააჭირე <span class="ui">File</span> → <span class="ui">Save as Google Sheets</span>. საქაღალდეში გაჩნდება იგივე სახელის ფაილი მწვანე ხატულით, ბოლოში .xlsx-ის გარეშე. შემდეგ ნაბიჯში სწორედ ის გჭირდება.</div></li>
+  </ol>
+  <div class="hints">
+   <h3>მინიშნებები</h3>
+   <details><summary>შეიძლება ფაილების გადმოთრევა?</summary><div><p>კი. გახსენი „მთის ბუდე“ საქაღალდე Drive-ში და ორივე ფაილი „Downloads“-იდან პირდაპირ ბრაუზერის ფანჯარაში გადმოათრიე.</p></div></details>
+   <details><summary>საქაღალდე აუცილებელია?</summary><div><p>არა, მაგრამ შემდეგ ნაბიჯში ფაილებს უფრო მარტივად იპოვი. თუ ფაილები პირდაპირ „My Drive“-ში ატვირთე, ესეც კარგია.</p></div></details>
+   <details><summary>ცხრილი ახალ ჩანართში არ გაიხსნა</summary><div><p>ბრაუზერმა შეიძლება ახალი ჩანართი დაბლოკა: მისამართის ზოლის მარჯვნივ ნიშანზე დაუშვი Drive-ის pop-up-ები და თავიდან სცადე. გახსნილ ცხრილს სათაურის გვერდით <b>.XLSX</b> ნიშანი აქვს, ეს ნორმალურია.</p></div></details>
+   <details><summary>Drive ინგლისურად არ მაქვს</summary><div><p>ღილაკების ადგილი იგივეა: ზედა მარცხნივ „+ ახალი“, შიგნით „ახალი საქაღალდე“ და „ფაილის ატვირთვა“.</p></div></details>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="s2"><div class="wrap">
+ <div class="kick">ნაბიჯი 2 · Notebook</div>
+ <h2>შექმენი Notebook და მიაბი Drive-ის ფაილები</h2>
+ <p>Notebook-ში Gemini პასუხს მხოლოდ შენ მიერ მიბმულ წყაროებზე აფუძნებს და ყველა პასუხთან აჩვენებს, საიდან აიღო ინფორმაცია.</p>
+ <div class="grid2">
+  <ol class="steps">
+   <li><div>გახსენი <b>gemini.google.com</b> (იგივე Google ანგარიშით).</div></li>
+   <li><div>მარცხენა მენიუში, <b>Notebooks</b> განყოფილებაში დააჭირე <span class="ui">+ New notebook</span>.</div></li>
+   <li><div>ველში „What are you working on?“ ჩაწერე <b>მთის ბუდე - Q3 რეპორტი</b> და დააჭირე ისარს (→).</div></li>
+   <li><div>Notebook-ის გვერდზე დააჭირე <span class="ui">Add sources</span> → <span class="ui">Add from Drive</span>.</div></li>
+   <li><div><span class="ui">Recent</span> ჩანართში აირჩიე <b>შეხვედრის ჩანაწერი</b> (ლურჯი ხატულა) და <b>ფინანსური რეპორტი</b> Google Sheets-ის ვერსია (მწვანე ხატულა). ქვემოთ ზოლში დააჭირე <span class="ui">Insert</span>-ს.</div></li>
+   <li><div>შეამოწმე: ფანჯარაში „Sources“ ორი ფაილი უნდა ჩანდეს, შეცდომის ნიშნის გარეშე. დახურე ფანჯარა (×): ზემოთ ეწერება <b>2 Sources</b>.</div></li>
+  </ol>
+  <div class="hints">
+   <h3>მინიშნებები</h3>
+   <details><summary>მარცხენა მენიუ არ ჩანს</summary><div><p>ზედა მარცხენა კუთხეში დააჭირე სამ ხაზს (☰), მენიუ გაიშლება.</p></div></details>
+   <details><summary>„Notebooks“ განყოფილებას ვერ ვხედავ</summary><div><p>მენიუში ჩამოსქროლე, ის „More“-ის ქვემოთაა. თუ მაინც ვერ იპოვე, ლექტორს ჰკითხე.</p></div></details>
+   <details><summary>ფინანსური რეპორტი Drive-ის ფანჯარაში არ ჩანს</summary><div><p>.xlsx ფაილს Notebook ვერ ხედავს. დაბრუნდი ნაბიჯ 1-ის ბოლო ორ პუნქტზე და შექმენი Google Sheets-ის ვერსია. ასევე შეამოწმე, Gemini-ში და Drive-ში ერთი და იგივე ანგარიშით ხარ თუ არა (ზედა მარჯვენა კუთხის ხატულა).</p></div></details>
+   <details><summary>ფაილთან წერია „Can't add source“</summary><div><p>ახლახან შექმნილ ფაილს Notebook ზოგჯერ პირველ ცდაზე ვერ იღებს. ფაილის კუთხეში დააჭირე ×-ს, რამდენიმე წამი დაიცადე და ისევ დაამატე <span class="ui">Add from Drive</span>-ით.</p></div></details>
+   <details><summary>„Insert“ ღილაკი არ ჩანს</summary><div><p>ფაილის მონიშვნის შემდეგ ზოლი „1 selected · Insert“ ფანჯრის ბოლოში ჩნდება. ფანჯარაში ჩამოსქროლე ან ბრაუზერი დააპატარავე (<span class="ui">Ctrl</span> და <span class="ui">−</span>).</p></div></details>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="s3"><div class="wrap">
+ <div class="kick">ნაბიჯი 3 · შეხვედრის ანალიზი</div>
+ <h2>რაზე შეთანხმდა გუნდი: 5 პუნქტი</h2>
+ <p>შეხვედრაზე გუნდი ხუთ რამეზე შეთანხმდა, რაც საბოლოო რეპორტში უნდა შევიდეს. შეთანხმებები საუბრის სხვადასხვა ადგილასაა, არა მხოლოდ ბოლოში.</p>
+ <div class="grid2">
+  <div class="col">
+   <ol class="steps">
+    <li><div>Notebook-ის ჩატის ველში დაწერე <b>ერთი თხოვნა შენი სიტყვებით</b>. მარჯვნივ მოცემული სია დაგეხმარება. გაგზავნე.</div></li>
+    <li><div>წაიკითხე პასუხი. 5 პუნქტია? თითოეულში წერია, რა უნდა აჩვენოს რეპორტმა და რომელ დროს შეთანხმდნენ? თუ დრო აკლია, იმავე ჩატში სთხოვე, დაამატოს.</div></li>
+    <li><div><b>გადაამოწმე წყაროთი:</b> პასუხის ბოლოს ჩანს წყაროს ნიშანი ფაილის სახელით. ის აჩვენებს, რომ პასუხი შეხვედრის ჩანაწერს ეყრდნობა. ახლა თავად შეამოწმე: Drive-ში გახსენი ჩანაწერი და ნახე, ამ დროს (მაგ. 11:19) ნამდვილად შეთანხმდნენ თუ არა.</div></li>
+    <li><div>თუ რომელიმე პუნქტი არასწორია ან აკლია, იმავე ჩატში მიწერე, რა უნდა გაასწოროს.</div></li>
+    <li><div>გადაიღე <b>სქრინი 1</b>: ჩანდეს 5 პუნქტი, დროები და წყაროს ნიშანი.</div></li>
+   </ol>
+  </div>
+  <div class="col">
+   <div class="card">
+    <h3>რა უნდა ეწეროს შენს თხოვნაში</h3>
+    <p class="note" style="margin:6px 0 12px">მონიშნე, რაც უკვე ჩაწერე.</p>
+    <ul class="check" data-list="a"></ul>
+   </div>
+   <div class="hints">
+    <h3>მინიშნებები</h3>
+    <details><summary>როგორ ვიცი, რომ Gemini არ შეცდა?</summary><div><p>წყარო ნიშნავს, რომ Gemini ფაილს დაეყრდნო, მაგრამ არა იმას, რომ სწორად გაიგო. ამიტომ ჩანაწერში თავად ნახე ის დრო, რომელიც Gemini-მ დაასახელა. ჩანაწერში შეთანხმებას ხშირად „შევთანხმდით“ მოსდევს.</p></div></details>
+    <details><summary>5-ზე მეტი ან ნაკლები პუნქტი გამოვიდა</summary><div><p>მიწერე, რომ მხოლოდ ის საკითხები გინდა, რაზეც გუნდი საბოლოოდ შეთანხმდა რეპორტისთვის, და ზუსტად 5. იდეები და სხვა თემები (მაგ. ზამთრის მარკეტინგი) არ გინდა.</p></div></details>
+    <details><summary>პასუხი ინგლისურად მოვიდა</summary><div><p>მიწერე, რომ პასუხი ქართულად გინდა.</p></div></details>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="s4"><div class="wrap">
+ <div class="kick">ნაბიჯი 4 · Studio · Reports</div>
+ <h2>მოამზადე საბოლოო რეპორტი</h2>
+ <p>Studio Notebook-ის ნაწილია, სადაც წყაროებიდან მზა მასალები იქმნება: რეპორტი, ინფოგრაფიკა, პრეზენტაცია და სხვა.</p>
+ <div class="grid2">
+  <div class="col">
+   <ol class="steps">
+    <li><div>Notebook-ში ზედა მარჯვენა კუთხეში დააჭირე <span class="ui">Gemini Notebook ↗</span>-ს. Notebook ახალ ჩანართში გაიხსნება, მარჯვნივ <span class="ui">Studio</span> ჩანს.</div></li>
+    <li><div>Studio-ში დააჭირე <span class="ui">Reports</span>-ს. ფანჯარაში „Create report“ Format-ში აირჩიე <span class="ui">Document</span>, Template-ში კი <span class="ui">Create Your Own</span>.</div></li>
+    <li><div><span class="ui">Choose language</span>-ში <b>English</b>-ის ნაცვლად აირჩიე <b>ქართული</b>.</div></li>
+    <li><div>ველში „Describe the report you want to create“ <b>შენი სიტყვებით</b> აღწერე, როგორი რეპორტი გინდა. მარჯვნივ მოცემული სია დაგეხმარება. დააჭირე <span class="ui">Generate now</span>-ს.</div></li>
+    <li><div>Studio-ში გამოჩნდება „Generating Report…“. რამდენიმე წუთში რეპორტი მზად იქნება: დააჭირე და გახსენი.</div></li>
+    <li><div><b>გადაამოწმე ციფრები:</b> რეპორტიდან აირჩიე სამი ციფრი და Notebook-ის მარცხენა მხარეს ფინანსურ რეპორტში მოძებნე. ემთხვევა?</div></li>
+    <li><div>გადაიღე <b>სქრინი 2</b>: ჩანდეს რეპორტის დასაწყისი და მინიმუმ ორი პუნქტი.</div></li>
+   </ol>
+  </div>
+  <div class="col">
+   <div class="card">
+    <h3>რა უნდა ეწეროს ინსტრუქციაში</h3>
+    <p class="note" style="margin:6px 0 12px">მონიშნე, რაც უკვე ჩაწერე.</p>
+    <ul class="check" data-list="b"></ul>
+   </div>
+   <div class="hints">
+    <h3>მინიშნებები</h3>
+    <details><summary>„Gemini Notebook ↗“ ღილაკს ვერ ვპოულობ</summary><div><p>Notebook-ის გვერდზე ზედა მარჯვენა კუთხეშია. თუ ახალი ჩანართი არ გაიხსნა, პირდაპირ გახსენი <b>notebook.google.com</b>: შენი Notebook „მთის ბუდე - Q3 რეპორტი“ იქაც არის, იგივე წყაროებით.</p></div></details>
+    <details><summary>„Create Your Own“ არ ჩანს</summary><div><p>ჯერ Format-ში აირჩიე <span class="ui">Document</span>. „Interactive“ ფორმატს სხვა შაბლონები აქვს.</p></div></details>
+    <details><summary>წყაროებში მესამე ფაილი გაჩნდა</summary><div><p>„Chats from Gemini“ შენი ჩატია 5 პუნქტით. Notebook მას წყაროდ იყენებს, ეს რეპორტს ეხმარება. წაშლა არ გჭირდება.</p></div></details>
+    <details><summary>რეპორტი ინგლისურად შეიქმნა</summary><div><p>ენა Choose language-ში არ შეგიცვლია. ახალი შექმენი და ქართული აირჩიე.</p></div></details>
+    <details><summary>ციფრი არ ემთხვევა ცხრილს</summary><div><p>ეს მნიშვნელოვანი აღმოჩენაა. Notebook-ის ჩატში ჰკითხე, საიდან აიღო ეს ციფრი, და ცხრილს შეადარე. საჭიროებისას რეპორტი ხელახლა შექმენი უფრო ზუსტი ინსტრუქციით.</p></div></details>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="s5"><div class="wrap">
+ <div class="kick">ნაბიჯი 5 · Studio · Infographic</div>
+ <h2>შექმენი ინფოგრაფიკა</h2>
+ <p>დამფუძნებლებს მოკლე და ვიზუალური მასალა უნდათ, ამიტომ 5 პუნქტს ერთ სურათზე ააწყობ.</p>
+ <div class="grid2">
+  <div class="col">
+   <ol class="steps">
+    <li><div>იმავე Studio-ში მიიტანე მაუსი <span class="ui">Infographic</span>-ზე და დააჭირე მარჯვნივ გამოჩენილ ფანქრის ნიშანს (✎). გაიხსნება „Customize Infographic“.</div></li>
+    <li><div><span class="ui">Choose language</span>-ში აირჩიე <b>ქართული</b>. სურვილისამებრ შეცვალე ორიენტაცია (Landscape / Portrait) და სტილი (Visual style).</div></li>
+    <li><div>ველში „Describe the infographic you want to create“ <b>შენი სიტყვებით</b> დაწერე, რა უნდა ჩანდეს ინფოგრაფიკაზე (სია მარჯვნივაა).</div></li>
+    <li><div>დააჭირე <span class="ui">Generate now</span>-ს. ინფოგრაფიკა რამდენიმე წუთში მზადდება, ამ დროს შეგიძლია რეპორტი ისევ გადახედო.</div></li>
+    <li><div>გახსენი მზა ინფოგრაფიკა. <b>გადაამოწმე:</b> ციფრები ცხრილს ემთხვევა? ქართული ტექსტი იკითხება? 5-ვე პუნქტი ისე ჩანს, როგორც გუნდი შეთანხმდა, თუ რომელიმე გამარტივებულია?</div></li>
+    <li><div>გადაიღე <b>სქრინი 3</b>: ჩანდეს მთელი ინფოგრაფიკა.</div></li>
+   </ol>
+  </div>
+  <div class="col">
+   <div class="card">
+    <h3>რა უნდა ეწეროს აღწერაში</h3>
+    <p class="note" style="margin:6px 0 12px">მონიშნე, რაც უკვე ჩაწერე.</p>
+    <ul class="check" data-list="c"></ul>
+   </div>
+   <div class="hints">
+    <h3>მინიშნებები</h3>
+    <details><summary>ინფოგრაფიკაზე ციფრი ან ასო არასწორია</summary><div><p>ინფოგრაფიკა სურათად იქმნება და AI ზოგჯერ ციფრებს და ასოებს არასწორად „ხატავს“. თუ შეცდომა იპოვე, ეს კარგი მიგნებაა: ხელახლა შექმენი, აღწერაში მოკლე ტექსტი და მხოლოდ მთავარი ციფრები მოითხოვე.</p></div></details>
+    <details><summary>რომელიმე პუნქტი შეთანხმებას არ ემთხვევა</summary><div><p>ინფოგრაფიკა ადგილის გამო ხშირად ამოკლებს. შეადარე შენს 5 პუნქტს (სქრინი 1). თუ რამე აკლია, ხელახლა შექმენი და აღწერაში ეს პუნქტი ცალკე დააზუსტე.</p></div></details>
+    <details><summary>დიდხანს მზადდება</summary><div><p>Studio-ში მზადების ნიშანი ჩანს. შეგიძლია ამასობაში სქრინი 1 და 2 ჩაბარების ველებში ატვირთო.</p></div></details>
+    <details><summary>ინფოგრაფიკა არ იხსნება სრულად</summary><div><p>დააჭირე ინფოგრაფიკას Studio-ში. სრულ ზომაზე გასახსნელად ან ჩამოსატვირთად გამოიყენე ზედა მარჯვენა კუთხის ღილაკები.</p></div></details>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="s6"><div class="wrap">
+ <div class="kick">ნაბიჯი 6 · ჩაბარება</div>
+ <h2>ატვირთე სამი სქრინი და ჩამოტვირთე PDF</h2>
+ <p>დააჭირე ველს და აირჩიე სურათი, გადმოათრიე, ან დააკოპირე სქრინი და ველზე დაჭერის შემდეგ დააჭირე <span class="ui">Ctrl + V</span>-ს. გვერდი არ განაახლო, თორემ სქრინები წაიშლება.</p>
+ <div class="shots" id="shots"></div>
+ <input type="file" id="pick" accept="image/*" hidden>
+ <div style="margin-top:18px">
+  <button class="btn" id="pdf" disabled>PDF-ის ჩამოტვირთვა</button>
+  <div class="status" id="status" role="status">სამივე სქრინის ატვირთვის შემდეგ ღილაკი გააქტიურდება.</div>
+ </div>
+ <div class="grid2">
+  <div class="key">
+   <div class="lbl">ჩასაბარებელი</div>
+   <ul><li>ფაილი <b>მთის ბუდე - რეპორტი.pdf</b>, 3 გვერდი;</li><li>ატვირთე იქ, სადაც ლექტორი გეტყვის.</li></ul>
+   <p class="note" style="margin:12px 0 0;color:#cbd5e1">სქრინი: Windows: Win + Shift + S · Mac: Cmd + Shift + 4.</p>
+  </div>
+  <div class="hints">
+   <h3>მინიშნებები</h3>
+   <details><summary>ყველაფერი ერთ სქრინზე არ ეტევა</summary><div><p>ბრაუზერი დააპატარავე: <span class="ui">Ctrl</span> და <span class="ui">−</span> (Mac-ზე <span class="ui">Cmd</span> და <span class="ui">−</span>). <span class="ui">Ctrl</span> და <span class="ui">0</span> ჩვეულ ზომას დაგიბრუნებს.</p></div></details>
+   <details><summary>Win + Shift + S-ის შემდეგ ფაილი არ მაქვს</summary><div><p>სქრინი ბუფერშია. დააჭირე აქ შესაბამის ველს და მერე <span class="ui">Ctrl + V</span>.</p></div></details>
+   <details><summary>სურათი შევცვალო?</summary><div><p>ველის კუთხეში დააჭირე <span class="ui">×</span>-ს და თავიდან ატვირთე.</p></div></details>
+  </div>
+ </div>
+</div></section>
+
+<footer>შესავალი ხელოვნურ ინტელექტში · ლექცია 12 · Microsoft Copilot, პრაქტიკა Gemini Notebook-ში. „მთის ბუდე“ გამოგონილი სასტუმროა.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const KEY="sw-mtis-bude-reporti-v1";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const LISTS={
+ a:["Gemini-მ მხოლოდ შეხვედრის ჩანაწერი გამოიყენოს","იპოვოს, რაზე შეთანხმდა გუნდი საბოლოო რეპორტისთვის","ზუსტად 5 პუნქტი, მოკლე სიად","თითოეულთან: ვინ შესთავაზა ან დაადასტურა და რომელ დროს (მაგ. 11:08)","პასუხი ქართულად"],
+ b:["რეპორტი ქართულად","ვისთვისაა: დამფუძნებლებისთვის","სტრუქტურა: 5 პუნქტი, რომლებზეც გუნდი შეთანხმდა, თითოეული ცალკე ნაწილად","ციფრები მხოლოდ ფინანსური რეპორტის ცხრილიდან","მოკლე ტექსტი, მთავარი ციფრები გამოკვეთილად"],
+ c:["ინფოგრაფიკა ქართულად","5 პუნქტი, თითოეულზე მთავარი ციფრი","ციფრები ფინანსური რეპორტის ცხრილიდან","ცოტა ტექსტი, მეტი დიაგრამა და ხატულა","სათაური: „მთის ბუდე“, მესამე კვარტალი 2026"]
+};
+document.querySelectorAll("[data-list]").forEach(ul=>{
+ const k=ul.dataset.list;
+ ul.innerHTML=LISTS[k].map((t,i)=>'<li><label><input type="checkbox" id="'+k+i+'">'+t+'</label></li>').join("");
+ LISTS[k].forEach((_,i)=>{document.getElementById(k+i).checked=!!st[k+i]});
+ ul.addEventListener("change",e=>{st[e.target.id]=e.target.checked;save()});
+});
+
+const SH=[["სქრინი 1","5 პუნქტი წყაროებით"],["სქრინი 2","საბოლოო რეპორტი"],["სქრინი 3","ინფოგრაფიკა"]];
+const PDFNAME="მთის ბუდე - რეპორტი.pdf";
+const shots=[null,null,null];let sel=0,target=0;
+const $=id=>document.getElementById(id),box=$("shots"),pick=$("pick"),msg=$("status");
+let dlns=null;
+if(window.claude&&claude.use){claude.use("downloads").then(n=>{dlns=n}).catch(()=>{})}
+function render(){
+ box.innerHTML=SH.map((d,i)=>shots[i]
+  ?'<div class="slot has'+(i===sel?' sel':'')+'" tabindex="0" data-i="'+i+'" aria-label="'+d[0]+': ატვირთულია"><span class="lab">'+d[0]+'</span><img alt="" src="'+shots[i].url+'"><button class="x" data-x="'+i+'" aria-label="წაშლა">×</button></div>'
+  :'<div class="slot'+(i===sel?' sel':'')+'" tabindex="0" data-i="'+i+'" aria-label="'+d[0]+': ატვირთვა"><div class="plus">+</div><b>'+d[0]+'</b><small>'+d[1]+'</small></div>').join("");
+ const n=shots.filter(Boolean).length;
+ $("pdf").disabled=n<3;
+ if(!msg.dataset.keep)msg.textContent=n<3?("ატვირთულია: "+n+" / 3. სამივე სქრინის ატვირთვის შემდეგ ღილაკი გააქტიურდება."):"სამივე სქრინი ატვირთულია.";
+}
+function setShot(i,file){
+ if(!file||!file.type.startsWith("image/")){msg.textContent="ეს ფაილი სურათი არ არის. ატვირთე PNG ან JPG.";return}
+ const url=URL.createObjectURL(file),img=new Image();
+ img.onload=()=>{if(shots[i])URL.revokeObjectURL(shots[i].url);shots[i]={url,img};delete msg.dataset.keep;const next=shots.findIndex(s=>!s);sel=next<0?i:next;render()};
+ img.onerror=()=>{msg.textContent="სურათი ვერ წაიკითხა. სცადე სხვა ფაილი."};
+ img.src=url;
+}
+function mark(){box.querySelectorAll(".slot").forEach(el=>el.classList.toggle("sel",+el.dataset.i===sel))}
+box.addEventListener("click",e=>{
+ const x=e.target.closest("[data-x]");
+ if(x){const i=+x.dataset.x;URL.revokeObjectURL(shots[i].url);shots[i]=null;sel=i;render();e.stopPropagation();return}
+ const s=e.target.closest(".slot");if(!s)return;
+ sel=target=+s.dataset.i;mark();pick.value="";pick.click();
+});
+box.addEventListener("keydown",e=>{const s=e.target.closest(".slot");if(s&&(e.key==="Enter"||e.key===" ")){e.preventDefault();sel=target=+s.dataset.i;mark();pick.value="";pick.click()}});
+box.addEventListener("focusin",e=>{const s=e.target.closest(".slot");if(s){sel=+s.dataset.i;mark()}});
+pick.addEventListener("change",()=>{if(pick.files[0])setShot(target,pick.files[0])});
+box.addEventListener("dragover",e=>{const s=e.target.closest(".slot");if(s){e.preventDefault();s.classList.add("over")}});
+box.addEventListener("dragleave",e=>{const s=e.target.closest(".slot");if(s)s.classList.remove("over")});
+box.addEventListener("drop",e=>{const s=e.target.closest(".slot");if(!s)return;e.preventDefault();setShot(+s.dataset.i,e.dataTransfer.files[0])});
+document.addEventListener("paste",e=>{const it=[...(e.clipboardData?e.clipboardData.items:[])].find(t=>t.type.startsWith("image/"));if(it){e.preventDefault();setShot(sel,it.getAsFile())}});
+async function saveBlob(name,blob){
+ if(dlns){try{await dlns.save({filename:name,data:blob});return true}catch(err){if(err&&err.code==="declined"){msg.textContent="ჩამოტვირთვა გაუქმდა.";return false}}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();return true;
+}
+async function buildPdf(){
+ try{await Promise.all([document.fonts.load('800 40px "Noto Sans Georgian"'),document.fonts.load('400 20px "Noto Sans Georgian"')])}catch(_){}
+ const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
+ const W=1754,H=1240,F='"Noto Sans Georgian",sans-serif';
+ const now=new Date(),stamp=now.toLocaleDateString("ka-GE")+" "+now.toLocaleTimeString("ka-GE",{hour:"2-digit",minute:"2-digit"});
+ for(let i=0;i<3;i++){
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+  c.fillStyle="#fff";c.fillRect(0,0,W,H);
+  c.fillStyle="#d52b1e";c.fillRect(0,0,W,150);
+  c.fillStyle="#ffd9d5";c.font="800 26px "+F;c.fillText("ლექცია 12 · „მთის ბუდე“ · Gemini Notebook",60,58);
+  c.fillStyle="#fff";c.font="800 48px "+F;c.fillText(SH[i][0]+" · "+SH[i][1],60,118);
+  c.fillStyle="#ffe9e7";c.font="400 22px "+F;c.textAlign="right";c.fillText((i+1)+" / 3",W-60,118);c.textAlign="left";
+  const img=shots[i].img,bx=60,by=190,bw=W-120,bh=H-by-90,s=Math.min(bw/img.width,bh/img.height),iw=img.width*s,ih=img.height*s;
+  const ix=bx+(bw-iw)/2,iy=by+(bh-ih)/2;
+  c.fillStyle="#e2e6e4";c.fillRect(ix-2,iy-2,iw+4,ih+4);c.drawImage(img,ix,iy,iw,ih);
+  c.fillStyle="#5b6669";c.font="400 20px "+F;c.fillText("შექმნილია: "+stamp,60,H-40);
+  doc.addImage(cv.toDataURL("image/jpeg",0.88),"JPEG",0,0,297,210);
+  if(i<2)doc.addPage();
+ }
+ return doc.output("blob");
+}
+$("pdf").addEventListener("click",async()=>{
+ const b=$("pdf");if(shots.some(s=>!s))return;b.disabled=true;b.textContent="მზადდება…";
+ try{const blob=await buildPdf();const ok=await saveBlob(PDFNAME,blob);if(ok){msg.dataset.keep=1;msg.textContent="PDF მზადაა. ატვირთე ის იქ, სადაც ლექტორი გეტყვის."}}
+ catch(_){msg.dataset.keep=1;msg.textContent="PDF ვერ შეიქმნა. სცადე თავიდან."}
+ b.textContent="PDF-ის ჩამოტვირთვა";b.disabled=false;
+});
+render();
+}
+</script>
+</body>
+
+</html>
